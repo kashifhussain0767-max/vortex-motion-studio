@@ -4,348 +4,770 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Portfolio | Vortex Motion Studio</title>
-<meta name="description" content="Explore the creative video editing portfolio of Vortex Motion Studio.">
+<meta name="theme-color" content="#080706">
+<title>Our Work | Vortex Motion Studio</title>
+<meta name="description" content="Explore selected creative video editing projects by Vortex Motion Studio.">
 
 <style>
 :root {
-  --gold: #d6ad60;
-  --bg: #080808;
-  --panel: #141414;
-  --text: #f5f1e9;
-  --muted: #aaa39a;
-  --border: #393023;
+  --bg: #080706;
+  --panel: #100e0b;
+  --gold: #bd9146;
+  --gold-light: #d6ad68;
+  --cream: #e8dfd3;
+  --muted: #a49a8d;
+  --line: rgba(189,145,70,.20);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  color: var(--cream);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
 }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 22px 7%;
-  border-bottom: 1px solid #28231b;
-}
-.logo {
-  color: var(--gold);
-  font-weight: 800;
-  letter-spacing: 2px;
-  font-size: 16px;
-}
-nav { display: flex; flex-wrap: wrap; gap: 22px; }
-nav a {
-  color: var(--text);
+
+a {
+  color: inherit;
   text-decoration: none;
+}
+
+.site-top {
+  min-height: 27px;
+  padding: 4px 7%;
+  text-align: center;
+  border-bottom: 1px solid rgba(189,145,70,.12);
+  color: var(--gold-light);
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+header {
+  height: 65px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,7,6,.97);
+  border-bottom: 1px solid rgba(189,145,70,.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--cream);
+}
+
+.brand-mark {
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
   font-size: 14px;
 }
-nav a:hover { color: var(--gold); }
-.hero {
-  text-align: center;
-  padding: 100px 20px 75px;
-  background: radial-gradient(ellipse at top, #292014, #080808 68%);
+
+.brand-mark span {
+  transform: rotate(-45deg);
 }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: var(--gold-light);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  background: transparent;
+  font-size: 21px;
+  width: 38px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 330px;
+  padding: 85px 7% 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(189,145,70,.10), transparent 55%),
+    linear-gradient(110deg, #0b0907, #100d09 65%, #080706);
+}
+
 .eyebrow {
   color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
 }
-h1 {
-  font-size: clamp(38px, 8vw, 76px);
-  line-height: 1.1;
-  margin: 20px 0;
+
+.hero h1 {
+  max-width: 700px;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.13;
+  font-weight: 400;
+  color: var(--cream);
 }
-h1 span { color: var(--gold); }
+
+.hero h1 span {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
 .hero p {
+  max-width: 560px;
   color: var(--muted);
-  max-width: 650px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.category-area {
+  padding: 42px 7% 55px;
+}
+
+.section-label {
+  text-align: center;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
+}
+
+.category-grid {
+  max-width: 1050px;
   margin: auto;
-}
-main { max-width: 1200px; margin: auto; padding: 65px 7%; }
-.section-heading { text-align: center; margin-bottom: 38px; }
-.section-heading h2 { font-size: 32px; margin-bottom: 10px; }
-.section-heading p { color: var(--muted); }
-.categories {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 13px;
 }
-.category {
-  display: block;
-  background: linear-gradient(145deg, #1b1a17, #101010);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px 24px;
-  min-height: 185px;
-  text-decoration: none;
-  color: var(--text);
+
+.category-card {
+  min-height: 112px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(140deg,#15110c,#0c0a08);
+  border: 1px solid var(--line);
   transition: .25s;
 }
-.category:hover {
-  transform: translateY(-5px);
+
+.category-card:hover {
   border-color: var(--gold);
+  transform: translateY(-3px);
 }
-.number { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
-.category h3 { margin: 15px 0 8px; font-size: 21px; }
-.category p { color: var(--muted); font-size: 14px; }
-.category .view {
-  display: inline-block;
+
+.category-number {
   color: var(--gold);
-  margin-top: 15px;
+  font-family: Georgia,serif;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.category-card strong {
+  color: var(--cream);
   font-size: 13px;
+  font-weight: 500;
 }
+
+.category-card small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+main {
+  width: 100%;
+}
+
 .work-section {
-  padding-top: 75px;
-  scroll-margin-top: 25px;
+  width: 100%;
+  max-width: 1160px;
+  margin: auto;
+  padding: 58px 7%;
+  scroll-margin-top: 80px;
 }
-.work-title {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 15px;
-  margin-bottom: 22px;
+
+.work-heading {
+  margin-bottom: 27px;
 }
-.work-title h2 { color: var(--gold); font-size: 25px; }
-.work-title p { color: var(--muted); font-size: 14px; }
+
+.work-heading .number {
+  display: block;
+  color: var(--gold);
+  font-family: Georgia,serif;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.work-heading h2 {
+  font-family: Georgia,serif;
+  font-size: clamp(24px,4vw,32px);
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.work-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+  align-items: start;
 }
+
 .video-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  min-width: 0;
   overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
 }
-.video-container {
-  position: relative;
+
+.video-frame {
   width: 100%;
   aspect-ratio: 16 / 9;
+  position: relative;
   background: #000;
 }
-.video-container iframe {
+
+.video-frame iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
-}
-.video-caption {
-  padding: 14px 16px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.placeholder {
-  border: 1px dashed #55452d;
-  border-radius: 12px;
-  padding: 38px 20px;
-  text-align: center;
-  background: #111;
-  color: var(--muted);
-  margin-top: 18px;
-}
-.placeholder strong {
   display: block;
-  color: var(--gold);
-  margin-bottom: 8px;
 }
+
+.video-caption {
+  padding: 12px 14px;
+  color: var(--cream);
+  font-size: 11px;
+  letter-spacing: .3px;
+}
+
+.divider {
+  width: 86%;
+  max-width: 1000px;
+  height: 1px;
+  margin: auto;
+  background: linear-gradient(90deg,transparent,var(--line),transparent);
+}
+
 .cta {
+  margin: 45px 7% 65px;
+  padding: 65px 20px;
   text-align: center;
-  background: #17130e;
-  border: 1px solid #40321f;
-  padding: 55px 20px;
-  border-radius: 14px;
-  margin-top: 75px;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at center,#191209,#0a0907 72%);
 }
-.cta h2 { font-size: 30px; margin-bottom: 12px; }
-.cta p { color: var(--muted); margin-bottom: 24px; }
-.btn {
+
+.cta .eyebrow {
+  margin-bottom: 13px;
+}
+
+.cta h2 {
+  font-family: Georgia,serif;
+  font-size: clamp(27px,4vw,39px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.cta h2 span {
+  color: var(--gold-light);
+}
+
+.cta p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 13px 0 23px;
+}
+
+.cta-button {
   display: inline-block;
+  padding: 11px 22px;
   background: var(--gold);
   color: #100d08;
-  padding: 13px 25px;
-  border-radius: 4px;
-  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
   font-weight: bold;
+  transition: .2s;
 }
+
+.cta-button:hover {
+  background: var(--gold-light);
+}
+
 footer {
+  padding: 24px 15px;
   text-align: center;
-  padding: 28px 15px;
-  border-top: 1px solid #28231b;
-  color: var(--muted);
-  font-size: 13px;
+  border-top: 1px solid var(--line);
+  color: #82786b;
+  font-size: 10px;
 }
-@media(max-width:750px) {
-  header { padding: 18px 5%; flex-wrap: wrap; }
-  nav { width: 100%; gap: 15px; }
-  .categories { grid-template-columns: 1fr; }
-  .video-grid { grid-template-columns: 1fr; }
-  main { padding: 50px 6%; }
-  .hero { padding: 75px 18px 55px; }
+
+footer span {
+  display: block;
+  color: var(--gold);
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:700px) {
+  .site-top {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  header {
+    height: 59px;
+    padding: 0 6%;
+  }
+
+  .brand {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .brand-mark {
+    width: 25px;
+    height: 25px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 59px;
+    left: 0;
+    width: 100%;
+    padding: 20px 7%;
+    background: #0b0907;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 70px 7% 55px;
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .category-area {
+    padding: 35px 6% 42px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .category-card {
+    min-height: 105px;
+    padding: 14px;
+  }
+
+  .category-card strong {
+    font-size: 11px;
+  }
+
+  .category-card small {
+    font-size: 9px;
+  }
+
+  .work-section {
+    padding: 44px 6%;
+  }
+
+  .video-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 17px;
+  }
+
+  .work-heading {
+    margin-bottom: 20px;
+  }
+
+  .video-caption {
+    padding: 11px 12px;
+  }
+
+  .cta {
+    margin: 32px 6% 48px;
+    padding: 48px 16px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="site-top">
+  International Video Editing Agency · Your Vision. Our Motion.
+</div>
+
 <header>
-  <div class="logo">VORTEX MOTION STUDIO</div>
-  <nav>
+  <a class="brand" href="index.html">
+    <span class="brand-mark"><span>V</span></span>
+    VORTEX MOTION
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="mainNav">
     <a href="index.html">Home</a>
     <a href="index.html#about">About</a>
+    <a href="portfolio.html">Our Work</a>
     <a href="index.html#services">Services</a>
-    <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">OUR CREATIVE WORK</div>
-  <h1>THE ART OF<br><span>VISUAL STORYTELLING.</span></h1>
-  <p>Explore our creative editing styles, visual storytelling and motion work. Every project is an opportunity to bring a vision to life.</p>
+  <div class="eyebrow">Selected Creative Work</div>
+  <h1>Made to <span>Make an Impact.</span></h1>
+  <p>
+    Explore our selected projects across video editing,
+    visual storytelling and motion design.
+    Every frame is crafted with purpose.
+  </p>
+</section>
+
+<section class="category-area">
+  <div class="section-label">Explore Our Work</div>
+
+  <div class="category-grid">
+    <a class="category-card" href="#youtube">
+      <span class="category-number">01</span>
+      <strong>YouTube Editing</strong>
+      <small>Long-form storytelling</small>
+    </a>
+
+    <a class="category-card" href="#reels">
+      <span class="category-number">02</span>
+      <strong>Reels &amp; Shorts</strong>
+      <small>Fast-paced short-form content</small>
+    </a>
+
+    <a class="category-card" href="#podcast">
+      <span class="category-number">03</span>
+      <strong>Podcast Editing</strong>
+      <small>Conversations, refined</small>
+    </a>
+
+    <a class="category-card" href="#cinematic">
+      <span class="category-number">04</span>
+      <strong>Cinematic Editing</strong>
+      <small>Stories with atmosphere</small>
+    </a>
+
+    <a class="category-card" href="#commercial">
+      <span class="category-number">05</span>
+      <strong>Commercial Editing</strong>
+      <small>Brand stories that connect</small>
+    </a>
+
+    <a class="category-card" href="#motion">
+      <span class="category-number">06</span>
+      <strong>Motion Graphics</strong>
+      <small>Design brought to motion</small>
+    </a>
+  </div>
 </section>
 
 <main>
-  <div class="section-heading">
-    <h2>Explore Our Categories</h2>
-    <p>Discover the different styles of editing at Vortex Motion Studio.</p>
+
+<section class="work-section" id="youtube">
+  <div class="work-heading">
+    <span class="number">01</span>
+    <h2>YouTube Editing</h2>
+    <p>Engaging long-form videos with polished pacing, storytelling and visual flow.</p>
   </div>
 
-  <div class="categories">
-    <a class="category" href="#youtube">
-      <span class="number">01 / VIDEO</span>
-      <h3>YouTube Editing</h3>
-      <p>Engaging storytelling, creative cuts and professional long-form editing.</p>
-      <span class="view">Explore category →</span>
-    </a>
-    <a class="category" href="#reels">
-      <span class="number">02 / SHORT FORM</span>
-      <h3>Reels & Shorts</h3>
-      <p>Dynamic short videos, captions and attention-grabbing edits.</p>
-      <span class="view">Explore category →</span>
-    </a>
-    <a class="category" href="#podcast">
-      <span class="number">03 / CONVERSATION</span>
-      <h3>Podcast Editing</h3>
-      <p>Clean conversations, speaker cuts and polished podcast visuals.</p>
-      <span class="view">Explore category →</span>
-    </a>
-    <a class="category" href="#cinematic">
-      <span class="number">04 / FILM LOOK</span>
-      <h3>Cinematic Editing</h3>
-      <p>Atmospheric visuals, color grading and cinematic storytelling.</p>
-      <span class="view">Explore category →</span>
-    </a>
-    <a class="category" href="#commercial">
-      <span class="number">05 / BRAND</span>
-      <h3>Commercial Editing</h3>
-      <p>Product showcases and promotional videos for brands.</p>
-      <span class="view">Explore category →</span>
-    </a>
-    <a class="category" href="#motion">
-      <span class="number">06 / ANIMATION</span>
-      <h3>Motion Graphics</h3>
-      <p>Animated typography, visual elements and creative motion design.</p>
-      <span class="view">Explore category →</span>
-    </a>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1uvdhLgWrJDlVLutoCnmbEHeih_-l07KH/preview"
+          allow="autoplay" allowfullscreen loading="lazy"
+          title="YouTube Editing Sample 01"></iframe>
+      </div>
+      <div class="video-caption">YouTube Editing — Sample 01</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1CEADTGVALWQGpEeGHd3JtLv2vcZ91vn1/preview"
+          allow="autoplay" allowfullscreen loading="lazy"
+          title="YouTube Editing Sample 02"></iframe>
+      </div>
+      <div class="video-caption">YouTube Editing — Sample 02</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="work-section" id="reels">
+  <div class="work-heading">
+    <span class="number">02</span>
+    <h2>Reels &amp; Shorts</h2>
+    <p>Dynamic short-form edits for creators who want to make every second count.</p>
   </div>
 
-  <section class="work-section" id="youtube">
-    <div class="work-title">
-      <h2>01. YouTube Editing</h2>
-      <p>Engaging long-form videos and creative storytelling.</p>
-    </div>
-    <div class="video-grid">
-      <div class="video-card">
-        <div class="video-container">
-          <iframe src="https://drive.google.com/file/d/1CEADTGVALWQGPeEGhd3JtLv2vcZ91vn1/preview" allow="autoplay" allowfullscreen loading="lazy" title="YouTube Editing Sample"></iframe>
-        </div>
-        <div class="video-caption">YouTube Editing — Sample 01</div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1J0-LY9QwKgZDku4sqCoxbrPfGoEeX1IB/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Reels Sample 01"></iframe>
       </div>
+      <div class="video-caption">Reels &amp; Shorts — Sample 01</div>
     </div>
-    <div class="placeholder">
-      <strong>More YouTube samples coming soon</strong>
-      Additional selected projects will be added here.
-    </div>
-  </section>
 
-  <section class="work-section" id="reels">
-    <div class="work-title">
-      <h2>02. Reels & Shorts</h2>
-      <p>Short-form content designed to capture attention.</p>
-    </div>
-    <div class="placeholder">
-      <strong>Selected Reels & Shorts</strong>
-      Three selected video samples will be added here.
-    </div>
-  </section>
-
-  <section class="work-section" id="podcast">
-    <div class="work-title">
-      <h2>03. Podcast Editing</h2>
-      <p>Polished conversations and podcast visuals.</p>
-    </div>
-    <div class="placeholder">
-      <strong>Selected Podcast Projects</strong>
-      Three selected video samples will be added here.
-    </div>
-  </section>
-
-  <section class="work-section" id="cinematic">
-    <div class="work-title">
-      <h2>04. Cinematic Editing</h2>
-      <p>Visual storytelling through cinematic imagery.</p>
-    </div>
-    <div class="placeholder">
-      <strong>Selected Cinematic Projects</strong>
-      Three selected video samples will be added here.
-    </div>
-  </section>
-
-  <section class="work-section" id="commercial">
-    <div class="work-title">
-      <h2>05. Commercial Editing</h2>
-      <p>Creative promotional videos and brand storytelling.</p>
-    </div>
-    <div class="video-grid">
-      <div class="video-card">
-        <div class="video-container">
-          <iframe src="https://drive.google.com/file/d/1FvJoWVcLlxFZt5qNipjki4XJ8i7WYioj/preview" allow="autoplay" allowfullscreen loading="lazy" title="Commercial Editing Sample"></iframe>
-        </div>
-        <div class="video-caption">Commercial Editing — Sample 01</div>
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1rs14bMSibyjrgu3Neov-sS4H5cQ1GQKT/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Reels Sample 02"></iframe>
       </div>
+      <div class="video-caption">Reels &amp; Shorts — Sample 02</div>
     </div>
-    <div class="placeholder">
-      <strong>More Commercial samples coming soon</strong>
-      Additional selected projects will be added here.
-    </div>
-  </section>
 
-  <section class="work-section" id="motion">
-    <div class="work-title">
-      <h2>06. Motion Graphics</h2>
-      <p>Creative animation and motion design.</p>
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1rPZSiAQVCWcwJdLs5cD2BPqJ1KaQ72XI/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Reels Sample 03"></iframe>
+      </div>
+      <div class="video-caption">Reels &amp; Shorts — Sample 03</div>
     </div>
-    <div class="placeholder">
-      <strong>Selected Motion Graphics Projects</strong>
-      Three selected video samples will be added here.
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="cta">
-    <h2>Have a Project in Mind?</h2>
-    <p>Let's bring your vision to life with creative video editing.</p>
-    <a class="btn" href="index.html#contact">Start a Project</a>
-  </section>
+<div class="divider"></div>
+
+<section class="work-section" id="podcast">
+  <div class="work-heading">
+    <span class="number">03</span>
+    <h2>Podcast Editing</h2>
+    <p>Clean, professional podcast edits with a consistent and engaging presentation.</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1Bvc7F7JbxiBMFoa5F090o4R5gaglfa25/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Podcast Sample 01"></iframe>
+      </div>
+      <div class="video-caption">Podcast Editing — Sample 01</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1oH2hxXz7gHvGsQxmdAU1uvl7LXvLHqHE/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Podcast Sample 02"></iframe>
+      </div>
+      <div class="video-caption">Podcast Editing — Sample 02</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1cqQ5u2yLmG6sZ2StUTZRP5IaXL9H8O-m/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Podcast Sample 03"></iframe>
+      </div>
+      <div class="video-caption">Podcast Editing — Sample 03</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="work-section" id="cinematic">
+  <div class="work-heading">
+    <span class="number">04</span>
+    <h2>Cinematic Editing</h2>
+    <p>Visual storytelling with atmosphere, detail and creative direction.</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1g5O2BB7OhUuIK1ei_lB2tNtfF0U0KJIb/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Cinematic Sample 01"></iframe>
+      </div>
+      <div class="video-caption">Cinematic Editing — Sample 01</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1UjC72jLBlcLSWNCpd5DswAQXcw4tRJLQ/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Cinematic Sample 02"></iframe>
+      </div>
+      <div class="video-caption">Cinematic Editing — Sample 02</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="work-section" id="commercial">
+  <div class="work-heading">
+    <span class="number">05</span>
+    <h2>Commercial Editing</h2>
+    <p>Creative promotional videos that communicate a brand's message clearly.</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1FvJoWVcLlxFZt5qNipjKi4XJ8i7WYioj/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Commercial Sample 01"></iframe>
+      </div>
+      <div class="video-caption">Commercial Editing — Sample 01</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1b4QElz433oxHtowpo5-ckvSH7-ECrCWQ/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Commercial Sample 02"></iframe>
+      </div>
+      <div class="video-caption">Commercial Editing — Sample 02</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1WrxVeVFpQ2gvd9KUIvz6SnOKrfdzdHpV/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Commercial Sample 03"></iframe>
+      </div>
+      <div class="video-caption">Commercial Editing — Sample 03</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="work-section" id="motion">
+  <div class="work-heading">
+    <span class="number">06</span>
+    <h2>Motion Graphics</h2>
+    <p>Motion elements and animated visuals that add character to your content.</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1a6B0skcui1Nps6IxCAom5Z3aRLAHOePf/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Motion Graphics Sample 01"></iframe>
+      </div>
+      <div class="video-caption">Motion Graphics — Sample 01</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1h1i64o4RkN0Lz9e8g59RXA3OT3qohnTc/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Motion Graphics Sample 02"></iframe>
+      </div>
+      <div class="video-caption">Motion Graphics — Sample 02</div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/14TVM_6KcBnleA84BHu17opVrAk9tq-9n/preview"
+          allow="autoplay" allowfullscreen loading="lazy" title="Motion Graphics Sample 03"></iframe>
+      </div>
+      <div class="video-caption">Motion Graphics — Sample 03</div>
+    </div>
+  </div>
+</section>
+
 </main>
 
+<section class="cta">
+  <div class="eyebrow">Let's Make Something Meaningful</div>
+  <h2>Ready to Bring Your<br><span>Vision to Life?</span></h2>
+  <p>Tell us about your next video project. Our team is ready to help.</p>
+  <a class="cta-button" href="index.html#contact">Start a Project</a>
+</section>
+
 <footer>
-  © 2026 Vortex Motion Studio. Your Vision. Our Motion.
+  © 2026 Vortex Motion Studio. All rights reserved.
+  <span>Your Vision. Our Motion.</span>
 </footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function () {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+</script>
 
 </body>
 </html>
