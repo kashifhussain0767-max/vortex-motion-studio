@@ -4,506 +4,729 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="Vortex Motion Studio creates powerful video experiences for creators and brands. Your Vision. Our Motion.">
-  <title>Vortex Motion Studio — Your Vision. Our Motion.</title>
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Vortex Motion Studio creates purposeful, engaging video experiences for creators and brands. Your Vision. Our Motion.">
+  <title>Vortex Motion Studio | Your Vision. Our Motion.</title>
 
   <style>
     :root {
-      --bg: #080808;
-      --panel: #11110f;
-      --gold: #d8b36a;
-      --gold-light: #f2d69a;
-      --white: #f6f3ed;
-      --muted: #aaa69e;
-      --line: rgba(216,179,106,.2);
+      --bg: #090909;
+      --surface: #111111;
+      --surface-light: #171717;
+      --gold: #d6ad62;
+      --gold-light: #f0d49b;
+      --text: #f5f2eb;
+      --muted: #a5a19a;
+      --line: rgba(214, 173, 98, .19);
+      --max: 1160px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
     body {
       background: var(--bg);
-      color: var(--white);
+      color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(1160px, 90%); margin: auto; }
 
-    .announcement {
-      text-align: center;
-      padding: 9px 12px;
-      background: #17130c;
-      color: var(--gold-light);
-      font-size: 10px;
-      letter-spacing: 2px;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: auto;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(8,8,8,.92);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
+    .section {
+      padding: 105px 0;
     }
 
-    nav {
-      height: 82px;
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      margin-top: 15px;
+      font-size: clamp(32px, 5vw, 53px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 17px;
+      max-width: 590px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 51px;
+      padding: 13px 23px;
+      border: 1px solid var(--gold);
+      color: #090909;
+      background: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      color: #090909;
+      background: var(--gold);
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 9, .94);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      backdrop-filter: blur(15px);
+    }
+
+    .nav {
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 25px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      font-size: 15px;
-      white-space: nowrap;
+      gap: 13px;
+      min-width: 0;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 43px;
+      height: 43px;
       border: 1px solid var(--gold);
-      color: var(--gold);
       display: grid;
       place-items: center;
-      font-size: 17px;
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
       transform: rotate(45deg);
+      flex-shrink: 0;
     }
 
-    .brand-mark span { transform: rotate(-45deg); }
-    .brand-name span { color: var(--gold); }
+    .brand-mark span {
+      transform: rotate(-45deg);
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      line-height: 1.35;
+    }
+
+    .brand-name small {
+      display: block;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 3px;
+      margin-top: 3px;
+    }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 27px;
-      color: #c9c4ba;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #c5c1b9;
       font-size: 12px;
+      transition: color .2s;
     }
 
-    .nav-links a { transition: color .25s; }
-    .nav-links a:hover { color: var(--gold); }
-
-    .nav-cta, .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 21px;
-      background: var(--gold);
-      color: #100e09;
-      border: 1px solid var(--gold);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      transition: .25s;
-    }
-
-    .nav-cta:hover, .button:hover {
-      background: transparent;
+    .nav-links a:hover {
       color: var(--gold);
-      transform: translateY(-2px);
     }
 
-    .menu-button {
+    .nav-links .nav-portfolio {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
       display: none;
       background: transparent;
-      color: var(--gold);
       border: 1px solid var(--line);
-      padding: 9px 12px;
-      font-size: 20px;
+      color: var(--gold);
+      width: 43px;
+      height: 43px;
+      font-size: 22px;
+      cursor: pointer;
     }
+
+    /* HERO */
 
     .hero {
-      min-height: 690px;
-      display: grid;
-      align-items: center;
       position: relative;
+      min-height: 670px;
+      display: flex;
+      align-items: center;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 75% 42%, rgba(143,103,42,.19), transparent 34%),
-        radial-gradient(ellipse at 20% 80%, rgba(95,67,30,.12), transparent 35%),
-        linear-gradient(120deg, #080808, #11100d 55%, #080808);
       border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 80% 45%, rgba(176, 126, 45, .13), transparent 38%),
+        radial-gradient(ellipse at 15% 85%, rgba(214, 173, 98, .06), transparent 35%),
+        #090909;
     }
 
-    .hero::before {
+    .hero::after {
       content: "";
       position: absolute;
-      inset: 0;
-      opacity: .15;
-      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-      background-size: 65px 65px;
-      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      width: 470px;
+      height: 470px;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      border: 1px solid rgba(214,173,98,.12);
+      box-shadow:
+        0 0 0 35px rgba(214,173,98,.025),
+        0 0 0 70px rgba(214,173,98,.018);
       pointer-events: none;
     }
 
-    .hero-inner {
+    .hero-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      max-width: 760px;
       padding: 100px 0;
-      max-width: 900px;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 24px;
     }
 
     .hero h1 {
-      font-size: clamp(48px, 8.5vw, 100px);
-      line-height: .99;
-      letter-spacing: -5px;
+      font-size: clamp(46px, 7.2vw, 83px);
+      line-height: 1.02;
+      letter-spacing: -4px;
+      margin: 25px 0;
       font-weight: 800;
-      max-width: 900px;
     }
 
     .hero h1 span {
-      display: block;
       color: var(--gold);
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -3px;
     }
 
-    .hero-copy {
-      color: #b7b1a7;
+    .hero-description {
+      max-width: 540px;
+      color: #b8b3aa;
       font-size: 16px;
-      line-height: 1.9;
-      max-width: 570px;
-      margin-top: 28px;
+      margin-bottom: 33px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 35px;
-    }
-
-    .button-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 21px;
-      border: 1px solid #655638;
-      color: var(--gold-light);
-      font-size: 11px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      transition: .25s;
-    }
-
-    .button-outline:hover {
-      background: rgba(216,179,106,.1);
-      border-color: var(--gold);
+      gap: 13px;
     }
 
     .hero-note {
-      margin-top: 65px;
-      color: #777168;
-      font-size: 10px;
-      letter-spacing: 2px;
+      margin-top: 62px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8f8a82;
+      font-size: 11px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
-    .section { padding: 105px 0; }
-    .section-dark { background: #0d0d0c; }
-    .section-head { margin-bottom: 48px; }
-    .section-head.center { text-align: center; }
-    .section-head h2 {
-      font-size: clamp(34px, 5vw, 57px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-    }
-    .section-head h2 span { color: var(--gold); }
-    .section-head p {
-      color: var(--muted);
-      margin-top: 15px;
-      line-height: 1.8;
-      font-size: 14px;
+    .hero-note::before {
+      content: "";
+      width: 35px;
+      height: 1px;
+      background: var(--gold);
     }
 
-    .about-grid {
+    /* STUDIO INTRO */
+
+    .intro-grid {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 70px;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 75px;
       align-items: center;
     }
 
-    .about-copy p {
-      color: #b5b0a7;
-      line-height: 2;
-      font-size: 15px;
-      margin-bottom: 18px;
+    .intro-copy h2 {
+      font-size: clamp(34px, 4.5vw, 53px);
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+      margin: 16px 0 23px;
     }
 
-    .about-panel {
-      min-height: 310px;
-      padding: 38px;
+    .intro-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+      max-width: 580px;
+    }
+
+    .studio-visual {
+      min-height: 360px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(214,173,98,.11), transparent 60%),
+        var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .studio-visual::before,
+    .studio-visual::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(214,173,98,.22);
+      transform: rotate(45deg);
+    }
+
+    .studio-visual::after {
+      width: 165px;
+      height: 165px;
+    }
+
+    .studio-symbol {
+      position: relative;
+      z-index: 1;
+      color: var(--gold);
+      font-size: 100px;
+      font-weight: 900;
+      text-shadow: 0 0 45px rgba(214,173,98,.22);
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #0e0e0e;
+      border-top: 1px solid rgba(255,255,255,.04);
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .service {
+      background: #101010;
+      padding: 32px 27px;
+      min-height: 210px;
+      transition: background .25s;
+    }
+
+    .service:hover {
+      background: #191713;
+    }
+
+    .service-number {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .service h3 {
+      font-size: 20px;
+      margin: 19px 0 10px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PORTFOLIO FEATURE */
+
+    .portfolio-feature {
+      position: relative;
+      padding: 78px 55px;
       border: 1px solid var(--line);
       background:
-        radial-gradient(circle at 80% 20%, rgba(216,179,106,.18), transparent 40%),
-        linear-gradient(145deg, #19160f, #0d0d0c);
+        radial-gradient(ellipse at 85% 50%, rgba(214,173,98,.13), transparent 40%),
+        #111;
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
     }
 
-    .about-panel .big-mark {
+    .portfolio-feature h2 {
+      max-width: 610px;
+      font-size: clamp(32px, 4.5vw, 49px);
+      line-height: 1.13;
+      letter-spacing: -1.5px;
+      margin: 15px 0;
+    }
+
+    .portfolio-feature p {
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .portfolio-arrow {
       color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 90px;
+      font-size: 85px;
       line-height: 1;
-      margin-bottom: auto;
+      font-weight: 200;
     }
 
-    .about-panel h3 {
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
+    /* APPROACH */
 
-    .about-panel p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .service-grid {
+    .approach-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
+      gap: 32px;
     }
 
-    .service-card {
-      padding: 30px 26px;
-      min-height: 225px;
-      background: linear-gradient(145deg, #151512, #0c0c0b);
-      border: 1px solid #29271f;
-      transition: .3s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      background: #17140e;
-    }
-
-    .service-card .number {
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 25px;
-    }
-
-    .service-card h3 {
-      font-size: 18px;
-      margin: 24px 0 10px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .portfolio-card {
-      min-height: 245px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      padding: 25px;
-      border: 1px solid #343027;
-      background: linear-gradient(145deg, #292216, #111 70%);
-      transition: .3s;
-    }
-
-    .portfolio-card:nth-child(2) { background: linear-gradient(145deg, #202a2b, #111 70%); }
-    .portfolio-card:nth-child(3) { background: linear-gradient(145deg, #302020, #111 70%); }
-    .portfolio-card:nth-child(4) { background: linear-gradient(145deg, #25202e, #111 70%); }
-    .portfolio-card:nth-child(5) { background: linear-gradient(145deg, #2c281b, #111 70%); }
-    .portfolio-card:nth-child(6) { background: linear-gradient(145deg, #1b2924, #111 70%); }
-
-    .portfolio-card::before {
-      content: "▶";
-      position: absolute;
-      top: 28px;
-      right: 28px;
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(216,179,106,.55);
-      border-radius: 50%;
-      color: var(--gold);
-      font-size: 13px;
-      transition: .3s;
-    }
-
-    .portfolio-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .portfolio-card:hover::before {
-      background: var(--gold);
-      color: #080808;
-    }
-
-    .portfolio-card small {
-      color: var(--gold);
-      letter-spacing: 2px;
-      font-size: 9px;
-      text-transform: uppercase;
-    }
-
-    .portfolio-card h3 {
-      font-size: 21px;
-      margin-top: 8px;
-    }
-
-    .portfolio-card p {
-      color: #b8b2a7;
-      font-size: 12px;
-      margin-top: 5px;
-    }
-
-    .workflow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-
-    .workflow-step {
+    .approach-item {
       border-top: 1px solid var(--gold);
-      padding: 22px 12px 12px 0;
+      padding-top: 24px;
     }
 
-    .workflow-step strong {
-      display: block;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 32px;
-      margin-bottom: 15px;
+    .approach-item h3 {
+      font-size: 19px;
+      margin: 12px 0;
     }
 
-    .workflow-step h3 { font-size: 14px; margin-bottom: 8px; }
-    .workflow-step p { color: var(--muted); font-size: 12px; line-height: 1.7; }
-
-    .cta {
-      text-align: center;
-      padding: 95px 20px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse at center, rgba(141,102,42,.2), transparent 60%),
-        #0d0c0a;
-    }
-
-    .cta h2 {
-      font-size: clamp(35px, 6vw, 65px);
-      letter-spacing: -2px;
-      line-height: 1.1;
-    }
-
-    .cta h2 span { color: var(--gold); }
-    .cta p {
-      max-width: 570px;
-      margin: 18px auto 0;
+    .approach-item p {
       color: var(--muted);
-      line-height: 1.8;
       font-size: 14px;
     }
 
-    footer {
-      padding: 32px 0;
-      color: #888176;
-      font-size: 11px;
+    /* PROCESS */
+
+    .process {
+      background: #0e0e0e;
+    }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-step {
+      padding: 30px 22px 35px 0;
+    }
+
+    .process-step + .process-step {
+      padding-left: 22px;
+      border-left: 1px solid var(--line);
+    }
+
+    .process-step span {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .process-step h3 {
+      font-size: 18px;
+      margin: 17px 0 9px;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CONTACT */
+
+    .contact-panel {
+      padding: 70px 35px;
+      text-align: center;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at center, rgba(214,173,98,.10), transparent 65%),
+        #101010;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.12;
+      margin: 16px auto;
+      max-width: 720px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      max-width: 550px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-note {
+      margin-top: 22px;
+      color: #77736c;
+      font-size: 12px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0;
+      background: #080808;
     }
 
     .footer-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .footer-inner span { color: var(--gold); }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .7s ease, transform .7s ease;
+    .footer p {
+      color: #817c74;
+      font-size: 12px;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 850px) {
+    .footer-links a {
+      color: #aaa49b;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .intro-grid {
+        gap: 35px;
+      }
+
+      .process-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-step:nth-child(3) {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .process-step:nth-child(n+3) {
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 34px, var(--max));
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .nav {
+        min-height: 72px;
+      }
+
+      .brand-mark {
+        width: 37px;
+        height: 37px;
+        font-size: 20px;
+      }
+
+      .brand-name {
+        font-size: 11px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
       .nav-links {
         display: none;
         position: absolute;
-        top: 82px;
+        top: 72px;
         left: 0;
         right: 0;
-        padding: 25px 5%;
-        background: #0c0c0b;
+        padding: 20px 25px 25px;
+        background: #0b0b0b;
         border-bottom: 1px solid var(--line);
         flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
+        align-items: stretch;
+        gap: 0;
       }
 
-      .nav-links.open { display: flex; }
-      .menu-button { display: block; }
-      .nav-cta { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 35px; }
-      .service-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
-      .workflow { grid-template-columns: repeat(2, 1fr); }
-    }
+      .nav-links.open {
+        display: flex;
+      }
 
-    @media (max-width: 520px) {
-      nav { height: 72px; }
-      .brand { font-size: 12px; }
-      .brand-mark { width: 32px; height: 32px; }
-      .nav-links { top: 72px; }
-      .hero { min-height: 610px; }
-      .hero-inner { padding: 75px 0; }
-      .hero h1 { letter-spacing: -2px; }
-      .hero h1 span { letter-spacing: -1px; }
-      .hero-copy { font-size: 14px; }
-      .service-grid, .portfolio-grid { grid-template-columns: 1fr; }
-      .portfolio-card { min-height: 205px; }
-      .section { padding: 75px 0; }
-      .workflow { grid-template-columns: 1fr 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
+      .nav-links a {
+        padding: 13px 0;
+        font-size: 13px;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+      }
+
+      .hero {
+        min-height: 610px;
+      }
+
+      .hero::after {
+        width: 230px;
+        height: 230px;
+        right: -100px;
+        top: 65%;
+      }
+
+      .hero-content {
+        padding: 85px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-note {
+        margin-top: 45px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-visual {
+        min-height: 260px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        min-height: auto;
+        padding: 27px 23px;
+      }
+
+      .portfolio-feature {
+        padding: 40px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .portfolio-arrow {
+        display: none;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .process-list {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step,
+      .process-step + .process-step,
+      .process-step:nth-child(3) {
+        padding: 24px 0;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .process-step:first-child {
+        border-top: none;
+      }
+
+      .contact-panel {
+        padding: 50px 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
       }
     }
@@ -511,221 +734,421 @@
 </head>
 
 <body>
-  <div class="announcement">International Video Editing Agency · Your Vision. Our Motion.</div>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a class="brand" href="#home" aria-label="Vortex Motion Studio home">
-          <span class="brand-mark"><span>V</span></span>
-          <span class="brand-name">VORTEX <span>MOTION</span></span>
-        </a>
+  <a href="#main" style="position:absolute;left:-9999px;top:auto;">
+    Skip to content
+  </a>
 
-        <div class="nav-links" id="navLinks">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#workflow">Our Process</a>
-          <a href="#contact">Contact</a>
+  <header class="header">
+    <div class="container nav">
+
+      <a class="brand" href="#home" aria-label="Vortex Motion Studio home">
+        <div class="brand-mark"><span>V</span></div>
+        <div class="brand-name">
+          VORTEX MOTION
+          <small>STUDIO</small>
         </div>
+      </a>
 
-        <a class="nav-cta" href="#contact">Start a Project ↗</a>
-        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#studio">Studio</a>
+        <a href="#services">Services</a>
+        <a class="nav-portfolio" href="portfolio.html">Portfolio ↗</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
       </nav>
+
     </div>
   </header>
 
-  <main>
+  <main id="main">
+
+    <!-- HERO -->
+
     <section class="hero" id="home">
       <div class="container">
-        <div class="hero-inner reveal">
-          <div class="eyebrow">Creative minds. Powerful stories.</div>
-          <h1>YOUR VISION.<span>OUR MOTION.</span></h1>
-          <p class="hero-copy">
-            We turn raw footage into remarkable visual experiences.
-            From engaging creator content to cinematic brand stories,
-            every frame is crafted with purpose.
+        <div class="hero-content">
+
+          <div class="eyebrow">Creative Video Editing Studio</div>
+
+          <h1>
+            Your Vision.<br>
+            <span>Our Motion.</span>
+          </h1>
+
+          <p class="hero-description">
+            We turn raw footage into purposeful visual experiences.
+            From engaging creator content to polished brand videos,
+            every edit is built around the story you want to tell.
           </p>
+
           <div class="hero-actions">
-            <a class="button" href="#portfolio">Explore Our Work ↗</a>
-            <a class="button-outline" href="#services">Discover Services</a>
+            <a class="btn" href="portfolio.html">
+              Explore Our Work <span>↗</span>
+            </a>
+
+            <a class="btn btn-outline" href="#contact">
+              Discuss a Project
+            </a>
           </div>
-          <div class="hero-note">Creative video editing · Visual storytelling · Motion design</div>
+
+          <div class="hero-note">
+            Creative thinking. Intentional editing. Meaningful motion.
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <div class="eyebrow">The Studio</div>
-          <div class="section-head">
-            <h2>Ideas deserve<br><span>great execution.</span></h2>
-          </div>
+    <!-- STUDIO -->
+
+    <section class="section" id="studio">
+      <div class="container intro-grid">
+
+        <div class="intro-copy">
+          <div class="eyebrow">Inside Vortex</div>
+
+          <h2>
+            More Than Editing.<br>
+            <span class="gold">A Creative Process.</span>
+          </h2>
+
           <p>
-            Vortex Motion Studio is a creative video editing agency
-            focused on helping creators and brands bring their ideas
-            to life through thoughtful visual storytelling.
+            Vortex Motion Studio is built around one idea:
+            every video should have a clear purpose.
           </p>
+
           <p>
-            We believe great editing is more than cutting clips.
-            It is about rhythm, emotion, clarity, and creating an
-            experience that keeps people watching.
+            We focus on storytelling, pacing, visual consistency
+            and the small editing decisions that make content
+            feel complete.
           </p>
-          <a class="button-outline" href="#services">What We Do ↗</a>
+
+          <p>
+            Whether the goal is to educate, entertain or present
+            a brand, our approach begins with understanding
+            the message behind the footage.
+          </p>
         </div>
 
-        <div class="about-panel reveal">
-          <div class="big-mark">V.</div>
-          <h3>Your story, our craft.</h3>
-          <p>Creative thinking. Careful editing. A clear vision in every frame.</p>
+        <div class="studio-visual" aria-label="Vortex studio visual">
+          <div class="studio-symbol">V</div>
         </div>
+
       </div>
     </section>
 
-    <section class="section section-dark" id="services">
+    <!-- SERVICES: ONE SINGLE SECTION -->
+
+    <section class="section services" id="services">
       <div class="container">
-        <div class="section-head center reveal">
+
+        <div class="section-heading">
           <div class="eyebrow">What We Create</div>
-          <h2>Our <span>Services</span></h2>
-          <p>Video editing solutions built around your content and creative goals.</p>
+          <h2>Editing That Serves <span class="gold">The Story.</span></h2>
+          <p>
+            Different formats need different creative decisions.
+            Our services are designed around the content,
+            audience and purpose of each project.
+          </p>
         </div>
 
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <div class="number">01</div>
+        <div class="services-grid">
+
+          <article class="service">
+            <span class="service-number">01 / CREATOR CONTENT</span>
             <h3>YouTube Editing</h3>
-            <p>Engaging long-form videos with polished pacing, storytelling, and visual flow.</p>
+            <p>
+              Structured long-form videos with thoughtful pacing,
+              clean cuts, engaging visuals and clear storytelling.
+            </p>
           </article>
-          <article class="service-card reveal">
-            <div class="number">02</div>
+
+          <article class="service">
+            <span class="service-number">02 / SHORT-FORM</span>
             <h3>Reels & Shorts</h3>
-            <p>Dynamic short-form edits for creators who want to make every second count.</p>
+            <p>
+              Vertical content designed for strong openings,
+              focused messaging and smooth visual flow.
+            </p>
           </article>
-          <article class="service-card reveal">
-            <div class="number">03</div>
+
+          <article class="service">
+            <span class="service-number">03 / CONVERSATION</span>
             <h3>Podcast Editing</h3>
-            <p>Clean, professional podcast edits with a consistent and engaging presentation.</p>
+            <p>
+              Clean and organized podcast videos with
+              speaker-focused visuals and supporting edits.
+            </p>
           </article>
-          <article class="service-card reveal">
-            <div class="number">04</div>
+
+          <article class="service">
+            <span class="service-number">04 / VISUAL STORY</span>
             <h3>Cinematic Editing</h3>
-            <p>Atmospheric visuals, thoughtful transitions, and story-driven sequences.</p>
+            <p>
+              Carefully shaped sequences with atmosphere,
+              rhythm, transitions and visual continuity.
+            </p>
           </article>
-          <article class="service-card reveal">
-            <div class="number">05</div>
+
+          <article class="service">
+            <span class="service-number">05 / BRAND CONTENT</span>
             <h3>Commercial Editing</h3>
-            <p>Creative promotional videos that communicate a brand's message clearly.</p>
+            <p>
+              Purposeful promotional videos that communicate
+              a product, service or brand message.
+            </p>
           </article>
-          <article class="service-card reveal">
-            <div class="number">06</div>
+
+          <article class="service">
+            <span class="service-number">06 / VISUAL DESIGN</span>
             <h3>Motion Graphics</h3>
-            <p>Motion elements and animated visuals that add character to your content.</p>
+            <p>
+              Animated text, graphic elements and motion
+              treatments that support the message.
+            </p>
           </article>
+
         </div>
       </div>
     </section>
+
+    <!-- PORTFOLIO INTRODUCTION -->
 
     <section class="section" id="portfolio">
       <div class="container">
-        <div class="section-head center reveal">
-          <div class="eyebrow">Selected Work</div>
-          <h2>Made to <span>Make an Impact.</span></h2>
-          <p>Explore our creative categories. Project previews will be added here.</p>
-        </div>
 
-        <div class="portfolio-grid">
-          <a class="portfolio-card reveal" href="#contact">
-            <div><small>Category 01</small><h3>YouTube Editing</h3><p>Long-form video storytelling</p></div>
-          </a>
-          <a class="portfolio-card reveal" href="#contact">
-            <div><small>Category 02</small><h3>Reels & Shorts</h3><p>Fast-paced short-form content</p></div>
-          </a>
-          <a class="portfolio-card reveal" href="#contact">
-            <div><small>Category 03</small><h3>Podcast Editing</h3><p>Conversations, refined</p></div>
-          </a>
-          <a class="portfolio-card reveal" href="#contact">
-            <div><small>Category 04</small><h3>Cinematic Editing</h3><p>Stories with atmosphere</p></div>
-          </a>
-          <a class="portfolio-card reveal" href="#contact">
-            <div><small>Category 05</small><h3>Commercial Editing</h3><p>Visuals for brands</p></div>
-          </a>
-          <a class="portfolio-card reveal" href="#contact">
-            <div><small>Category 06</small><h3>Motion Graphics</h3><p>Design brought to motion</p></div>
-          </a>
+        <div class="portfolio-feature">
+
+          <div>
+            <div class="eyebrow">Selected Work</div>
+
+            <h2>
+              See The Work.<br>
+              <span class="gold">Feel The Difference.</span>
+            </h2>
+
+            <p>
+              Explore our editing samples across creator content,
+              short-form videos, podcasts, cinematic projects,
+              commercials and motion graphics.
+            </p>
+
+            <div style="margin-top:27px;">
+              <a class="btn" href="portfolio.html">
+                View Full Portfolio <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="portfolio-arrow" aria-hidden="true">↗</div>
+
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" id="workflow">
+    <!-- APPROACH -->
+
+    <section class="section" id="approach">
       <div class="container">
-        <div class="section-head center reveal">
-          <div class="eyebrow">From Brief to Final Cut</div>
-          <h2>A Clear <span>Creative Process.</span></h2>
-          <p>Every project moves through a structured workflow.</p>
+
+        <div class="section-heading">
+          <div class="eyebrow">The Vortex Standard</div>
+          <h2>Thoughtful Work.<br><span class="gold">Clear Priorities.</span></h2>
+          <p>
+            A professional editing experience is about more
+            than effects. It is about making the right decisions
+            at every stage of a project.
+          </p>
         </div>
 
-        <div class="workflow">
-          <div class="workflow-step reveal"><strong>01</strong><h3>Project Brief</h3><p>We understand your goals and creative direction.</p></div>
-          <div class="workflow-step reveal"><strong>02</strong><h3>Assets</h3><p>You share footage, references, and required files.</p></div>
-          <div class="workflow-step reveal"><strong>03</strong><h3>Editing</h3><p>Our editing process brings your vision together.</p></div>
-          <div class="workflow-step reveal"><strong>04</strong><h3>Review</h3><p>You review the edit and share feedback.</p></div>
-          <div class="workflow-step reveal"><strong>05</strong><h3>Delivery</h3><p>We prepare and deliver the final video.</p></div>
+        <div class="approach-grid">
+
+          <article class="approach-item">
+            <span class="eyebrow">01 / Understanding</span>
+            <h3>Purpose Before Effects</h3>
+            <p>
+              We begin with the project's message, audience
+              and intended outcome before shaping the edit.
+            </p>
+          </article>
+
+          <article class="approach-item">
+            <span class="eyebrow">02 / Craft</span>
+            <h3>Details Matter</h3>
+            <p>
+              Timing, sound, transitions, typography and
+              visual consistency all contribute to the final result.
+            </p>
+          </article>
+
+          <article class="approach-item">
+            <span class="eyebrow">03 / Collaboration</span>
+            <h3>Clear Communication</h3>
+            <p>
+              Good projects need clear expectations,
+              organized feedback and a defined delivery process.
+            </p>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="cta" id="contact">
-      <div class="container reveal">
-        <div class="eyebrow">Let's Make Something Meaningful</div>
-        <h2>Ready to Bring Your<br><span>Vision to Life?</span></h2>
-        <p>
-          Tell us about your next video project. Our project inquiry
-          experience is coming soon.
-        </p>
-        <a class="button" href="mailto:">Start a Project ↗</a>
+    <!-- PROCESS -->
+
+    <section class="section process" id="process">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">How We Work</div>
+          <h2>A Clear Path From <span class="gold">Brief To Delivery.</span></h2>
+          <p>
+            A structured workflow helps keep creative work
+            organized and project expectations clear.
+          </p>
+        </div>
+
+        <div class="process-list">
+
+          <article class="process-step">
+            <span>STEP 01</span>
+            <h3>Understand</h3>
+            <p>
+              Define the project's goals, content,
+              audience and requirements.
+            </p>
+          </article>
+
+          <article class="process-step">
+            <span>STEP 02</span>
+            <h3>Plan</h3>
+            <p>
+              Confirm the scope, creative direction,
+              timeline and deliverables.
+            </p>
+          </article>
+
+          <article class="process-step">
+            <span>STEP 03</span>
+            <h3>Create & Review</h3>
+            <p>
+              Develop the edit and review it against
+              the agreed project brief.
+            </p>
+          </article>
+
+          <article class="process-step">
+            <span>STEP 04</span>
+            <h3>Deliver</h3>
+            <p>
+              Complete agreed revisions and prepare
+              the final project files for delivery.
+            </p>
+          </article>
+
+        </div>
       </div>
     </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+      <div class="container">
+
+        <div class="contact-panel">
+          <div class="eyebrow">Start With An Idea</div>
+
+          <h2>
+            Every Great Video<br>
+            Begins With <span class="gold">A Vision.</span>
+          </h2>
+
+          <p>
+            Have a project in mind? The next step is to
+            understand your content, goals and requirements.
+          </p>
+
+          <p class="contact-note">
+            Our dedicated project inquiry system is part of
+            the studio's upcoming development.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer>
+  <!-- FOOTER -->
+
+  <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 <span>Vortex Motion Studio</span>. All rights reserved.</div>
-      <div>Your Vision. Our Motion.</div>
+
+      <div>
+        <a class="brand" href="#home">
+          <div class="brand-mark"><span>V</span></div>
+          <div class="brand-name">
+            VORTEX MOTION
+            <small>STUDIO</small>
+          </div>
+        </a>
+
+        <p style="margin-top:16px;">
+          Your Vision. Our Motion.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#studio">Studio</a>
+        <a href="#services">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <p>© <span id="year"></span> Vortex Motion Studio.</p>
+
     </div>
   </footer>
 
   <script>
-    const menuButton = document.getElementById("menuButton");
+    const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-    menuButton.addEventListener("click", () => {
+    menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.textContent = isOpen ? "✕" : "☰";
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    navLinks.querySelectorAll("a").forEach(link => {
+    navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
       });
     });
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(element => {
-      observer.observe(element);
-    });
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
